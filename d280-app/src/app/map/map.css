@@ -1,0 +1,368 @@
+/* 1. Layout */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* 2. Header */
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5.5rem;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem);
+  color: var(--color-surface);
+  background: var(--color-navy);
+}
+
+header > img {
+  width: 3rem;
+  height: 3rem;
+  filter: invert(1);
+}
+
+header h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* 3. Search */
+form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+form > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(19rem, 32vw);
+  min-height: 2.8rem;
+  padding: 0 0.8rem;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+}
+
+form > div img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+form input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  outline-offset: 0.2rem;
+}
+
+form input::placeholder {
+  color: var(--color-muted);
+}
+
+form > button {
+  min-height: 2.8rem;
+  padding: 0.55rem 1.1rem;
+  color: var(--color-surface);
+  font-weight: 700;
+  background: var(--color-pink);
+  border: 0;
+  border-radius: 0.65rem;
+  cursor: pointer;
+}
+
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  max-height: 14rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  box-shadow: var(--shadow-panel);
+}
+
+.search-suggestions button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+
+.search-suggestions button:hover,
+.search-suggestions button:focus-visible {
+  background: var(--color-light-pink);
+}
+
+.search-feedback {
+  padding: 0.5rem 0.6rem;
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+/* 4. Main content */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  width: min(100% - 3rem, 88rem);
+  min-height: calc(100vh - 5.5rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 4vh, 3rem);
+}
+
+/* 5. Map */
+main > section:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 26rem;
+}
+
+main > section:first-child > div {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 26rem;
+  padding: 1rem;
+  color: var(--color-muted);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-panel);
+}
+
+main > section:first-child svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+main > section:first-child svg path {
+  fill: var(--color-navy);
+  stroke: var(--color-surface);
+  stroke-width: 1;
+  cursor: pointer;
+}
+
+main > section:first-child svg path.selected-country {
+  fill: var(--color-pink);
+}
+
+/* 6. Country information */
+main > section:last-child {
+  overflow: hidden;
+  min-width: 0;
+  min-height: 20rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-panel);
+}
+
+main > section:last-child:has(> p) {
+  display: grid;
+  grid-template-rows: 4.6rem 1fr;
+  min-height: 20rem;
+  text-align: center;
+}
+
+main > section:last-child:has(> p)::before {
+  content: "";
+  background: var(--color-light-pink);
+}
+
+main > section:last-child > p {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  font-weight: 700;
+}
+
+/* 7. Country identity */
+.country-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 4.6rem;
+  padding: 0.75rem 1.1rem;
+  background: var(--color-light-pink);
+}
+
+.country-identity img {
+  width: 2.8rem;
+  aspect-ratio: 1;
+  height: 2.8rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.country-identity h2 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+/* 8. Country details */
+dl > div {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.05rem;
+  padding: 0.55rem 1.1rem;
+}
+
+dl > div:nth-child(even) {
+  background: #fafafa;
+}
+
+dt {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+}
+
+dt img {
+  flex: 0 0 1.4rem;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 9. Media queries */
+@media (max-width: 768px) {
+  header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  header > img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  header h1 {
+    font-size: 1.55rem;
+  }
+
+  form {
+    flex: 1 0 100%;
+    margin-left: 0;
+  }
+
+  form > div {
+    flex: 1;
+    width: auto;
+  }
+
+  form > div img {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  form input {
+    font-size: var(--font-size-small);
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    width: min(100% - 2rem, 42rem);
+    min-height: 0;
+    padding-block: 1rem 2rem;
+  }
+
+  main > section:first-child,
+  main > section:first-child > div {
+    min-height: min(62vw, 23rem);
+  }
+
+  main > section:last-child {
+    min-height: 17rem;
+  }
+
+  main > section:last-child:has(> p) {
+    grid-template-rows: 3.8rem 1fr;
+    min-height: 17rem;
+  }
+
+  main > section:last-child > p {
+    padding: 1rem;
+    font-size: var(--font-size-small);
+  }
+
+  .country-identity {
+    gap: 0.65rem;
+    min-height: 3.8rem;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .country-identity img {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .country-identity h2 {
+    font-size: var(--font-size-base);
+  }
+
+  dl > div {
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.85rem;
+  }
+
+  dt {
+    gap: 0.5rem;
+    font-size: var(--font-size-small);
+  }
+
+  dt img {
+    flex-basis: 1.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  dd {
+    font-size: var(--font-size-small);
+  }
+}
